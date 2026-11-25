@@ -1,0 +1,9 @@
+# aigate-lite configuration (written by `aigate-lite init`). Every key is optional; see
+# examples/lite.toml for all of them. Rule ids: `aigate-lite explain`.
+version = 1
+preset = "balanced"            # relaxed | balanced | strict
+# size.*, perf.* and code.duplicate_block are off for a person's change (AI agents always get them);
+# to turn them on: [rules] "size.*" = "warn", or preset = "strict".
+
+[gate]
+requires = ">=0.7,<0.8"   # the aigate-lite versions this team uses (older blocks, newer warns)

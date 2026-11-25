@@ -194,7 +194,7 @@ function register_(b) {
     [{ title: 'Submit your abstract on Microsoft CMT (by 5 December 2026)',
         text: 'Sign in to Microsoft CMT, or create a free CMT account if you do not have one, then select "Create new submission" and complete the form.',
         url: NEXT_STEP_LINKS.cmt, label: 'Go to Microsoft CMT' },
-      { title: 'Pay the registration fee (Early Bird till 25 November 2026)',
+      { title: 'Pay the registration fee (Early Bird till 20 December 2026)',
         text: 'Indian participants: pay online through the conference payment link. Participants from outside India: the bank transfer details are under "How to pay" on the conference website — enter your registered email to see them.',
         url: NEXT_STEP_LINKS.payOnline, label: 'Pay Online', url2: NEXT_STEP_LINKS.howToPay, label2: 'Bank transfer details' },
       { title: 'Upload your payment receipt (compulsory)',
