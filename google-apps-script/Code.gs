@@ -191,7 +191,7 @@ function register_(b) {
       ['Institution', record.institution], ['Category', record.category], ['Registration Status', record.registration_status]],
     'Please keep this Registration ID for your records — quote it in all correspondence with the organizers.',
     '', '',
-    [{ title: 'Submit your abstract on Microsoft CMT (by 5 December 2026)',
+    [{ title: 'Submit your abstract on Microsoft CMT (by 10 January 2027)',
         text: 'Sign in to Microsoft CMT, or create a free CMT account if you do not have one, then select "Create new submission" and complete the form.',
         url: NEXT_STEP_LINKS.cmt, label: 'Go to Microsoft CMT' },
       { title: 'Pay the registration fee (Early Bird till 20 December 2026)',
