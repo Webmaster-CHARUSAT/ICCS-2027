@@ -286,6 +286,7 @@ td:first-child,th:first-child{font-weight:600;white-space:nowrap;color:var(--ink
 form{display:grid;gap:var(--s-5)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5)}
 label{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-900);display:block;margin-bottom:var(--s-2)}
+.field-hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-500)}
 input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:1rem;background:var(--surface);color:var(--ink-700);transition:border-color var(--t-fast)}
 input::placeholder,textarea::placeholder{color:#9a9a9a}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
@@ -366,15 +367,21 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:var(--s-8) 0
 /* ---------- PDPIAS (organizer) logo ---------- */
 .logo{display:inline-flex;align-items:center;gap:var(--s-3)}
 .logo-mark{width:44px;height:44px;flex:none}
-.partners-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s-5);max-width:900px;margin:0 auto}
+.partners-layout{display:grid;grid-template-columns:1fr;gap:var(--s-5);max-width:600px;margin:0 auto}
 .organizer-card{display:flex;align-items:center;gap:var(--s-5);border:1px solid var(--border);background:var(--surface);padding:var(--s-6)}
 .organizer-card img{width:120px;height:120px;flex:none}
 .organizer-card div{display:grid;gap:var(--s-1)}
 .organizer-card strong{font-size:1.1rem;color:var(--ink-900)}
 .organizer-card span{color:var(--ink-500);font-size:.9rem}
 .organizer-card .organizer-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
-.partner-coming-soon{gap:var(--s-2);text-align:center;text-transform:none;letter-spacing:0;font-size:.9rem}
-.partner-coming-soon strong{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-900)}
+/* Sponsors: logos sit on a white panel because none of the supplied files is transparent. */
+.sponsor-heading{text-align:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-500);margin:var(--s-7) 0 var(--s-5)}
+.sponsor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-5);max-width:900px;margin:0 auto}
+.sponsor-card{display:grid;gap:var(--s-3);align-content:start;text-align:center;border:1px solid var(--border);background:var(--surface);padding:var(--s-5);transition:border-color var(--t-fast)}
+.sponsor-card:hover{border-color:var(--ink-900)}
+.sponsor-logos{display:grid;place-items:center;background:#fff;padding:var(--s-4);height:140px}
+.sponsor-logos img{display:block;max-height:108px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.sponsor-card span{color:var(--ink-500);font-size:.9rem}
 .footer-organizer{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
 .footer-organizer img{width:56px;height:56px;flex:none}
 .venue-logo{width:64px;height:64px;margin-bottom:var(--s-4)}

@@ -258,7 +258,7 @@ Section order in `index.html` and the background each uses (`alt` = off-white pa
 | 1 | Header | `siteHeader` | Transparent → black on scroll | Wordmark, nav, Register button, theme toggle |
 | 2 | Hero | — | Photo + overlay | Logo, date/venue, title, countdown, Register button + Submission Guidelines |
 | 3 | About | `about` | White | Vision, mission, objectives, theme-switching logo |
-| 4 | Scientific Themes | `themes` | Alt | Five numbered tracks |
+| 4 | Scientific Themes | `themes` | Alt | Four numbered tracks |
 | 5 | Distinguished Speakers | `speakers` | White | Filterable photo cards |
 | 6 | Conference Programme | `schedule` | Alt | "Coming Soon" card |
 | 7 | Registration | `registration` | Alt | Fee table, registration form, then "How to pay" (`how-to-pay`): a registered-email gate that reveals the payment options. After registering, the visitor is offered both gates (see Forms) |

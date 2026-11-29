@@ -447,6 +447,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var phone = document.getElementById('regPhone');
       var category = document.getElementById('regCategory');
       var affiliation = document.getElementById('regAffiliation');
+      var presentation = document.getElementById('regPresentation');
+      var theme = document.getElementById('regTheme');
+      // A theme is required for Oral/Poster; people who are only attending may leave it blank.
+      var needsTheme = presentation.value !== 'Only Attending';
 
       var ok = true;
       ok = validateField(name.closest('.field'), name.value.trim().length >= 3, 'Please enter your full name.') && ok;
@@ -454,6 +458,8 @@ document.addEventListener('DOMContentLoaded', function () {
       ok = validateField(phone.closest('.field'), phone.value.replace(/\D/g, '').length >= 10, 'Please enter a valid phone number.') && ok;
       ok = validateField(category.closest('.field'), category.value !== '', 'Please select a registration category.') && ok;
       ok = validateField(affiliation.closest('.field'), affiliation.value.trim().length >= 2, 'Please enter your affiliation.') && ok;
+      ok = validateField(presentation.closest('.field'), presentation.value !== '', 'Please select a presentation category.') && ok;
+      ok = validateField(theme.closest('.field'), !needsTheme || theme.value !== '', 'Please select a theme.') && ok;
 
       if (!ok) { focusFirstInvalid(regForm); return; }
 
@@ -467,6 +473,8 @@ document.addEventListener('DOMContentLoaded', function () {
           phone: phone.value.trim(),
           category: category.value,
           affiliation: affiliation.value.trim(),
+          presentationCategory: presentation.value,
+          theme: needsTheme ? theme.value : '',
           website: document.getElementById('regWebsite').value
         }
       }).then(function (res) {

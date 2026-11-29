@@ -51,7 +51,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body>
 
@@ -128,7 +128,7 @@
     <div class="section-title reveal">
       <span class="section-label">Conference Highlights</span>
       <h2>Scientific Themes</h2>
-      <p>Five interconnected tracks define the scientific scope of the conference.</p>
+      <p>Four interconnected tracks define the scientific scope of the conference.</p>
     </div>
     <div class="highlight-list">
       <div class="highlight-row reveal">
@@ -138,23 +138,19 @@
       </div>
       <div class="highlight-row reveal">
         <span class="highlight-num">02</span>
-        <span class="highlight-title">Sustainable Chemistry &amp; Molecular Design</span>
+        <span class="highlight-title">Sustainable Chemistry and Molecular Design</span>
         <span class="highlight-desc">Synthetic, supramolecular and materials chemistry, green chemistry, catalysis and molecular design.</span>
       </div>
       <div class="highlight-row reveal">
         <span class="highlight-num">03</span>
-        <span class="highlight-title">Biological Interfaces, Biotechnology &amp; Bioeconomy</span>
+        <span class="highlight-title">Biological Interfaces, Biotechnology and Bioeconomy</span>
         <span class="highlight-desc">Microbial and environmental biotechnology, plant biotechnology, disease biology, biomaterials and circular bioeconomy.</span>
       </div>
       <div class="highlight-row reveal">
         <span class="highlight-num">04</span>
-        <span class="highlight-title">Mathematical Sciences &amp; Intelligent Modeling</span>
-        <span class="highlight-desc">Fractional calculus, fractional-order systems, mathematical modeling, tribology, special functions and computational modeling.</span>
-      </div>
-      <div class="highlight-row reveal">
-        <span class="highlight-num">05</span>
-        <span class="highlight-title">Convergence Science &amp; Emerging Computational Frontiers</span>
-        <span class="highlight-desc">AI in science, data-driven discovery, quantum and advanced computing, interdisciplinary modeling and sustainable systems.</span>
+        <span class="highlight-title">Mathematical Sciences, Intelligent Modeling and Computational Sciences</span>
+        <!-- Combines the descriptions of former tracks 04 and 05 (merged). TODO: organizers to confirm wording. -->
+        <span class="highlight-desc">Fractional calculus, fractional-order systems, mathematical modeling, tribology, special functions, AI in science, data-driven discovery, and quantum and advanced computing.</span>
       </div>
     </div>
   </div>
@@ -226,6 +222,11 @@
       <div class="speaker-card reveal" data-track="distinguished">
         <div class="speaker-photo"><div class="avatar" aria-hidden="true">SP</div><img src="assets/images/conference-images/sujay-patil.jpg" alt="Mr. Sujay Patil" width="525" height="592" loading="lazy" decoding="async"></div>
         <div class="speaker-meta"><h3>Mr. Sujay Patil</h3><p class="speaker-role">Product Manager – Electrochemistry</p><p>Metrohm India Private Limited</p></div>
+      </div>
+      <!-- TODO: designation, bio and talk title not provided — add a <p class="speaker-role"> once confirmed. -->
+      <div class="speaker-card reveal" data-track="distinguished">
+        <div class="speaker-photo"><div class="avatar" aria-hidden="true">SK</div><img src="assets/images/conference-images/sivapriya-kirubakaran.jpg" alt="Prof. Sivapriya Kirubakaran, IIT Gandhinagar" width="338" height="423" loading="lazy" decoding="async"></div>
+        <div class="speaker-meta"><h3>Prof. Sivapriya Kirubakaran</h3><p>IIT Gandhinagar</p></div>
       </div>
     </div>
     <p class="empty-state-inline" id="speakerEmptyState" hidden>No speakers in this category yet.</p>
@@ -312,6 +313,30 @@
           <input type="text" id="regAffiliation" name="regAffiliation" placeholder="Institute / University / Organization" autocomplete="organization" aria-describedby="regAffiliation-error">
           <div class="error-msg" id="regAffiliation-error" role="alert"></div>
         </div>
+        <!-- Option values must match PRESENTATION_CATEGORIES and THEMES in google-apps-script/Code.gs. -->
+        <div class="form-row">
+          <div class="field">
+            <label for="regPresentation">Presentation Category</label>
+            <select id="regPresentation" name="regPresentation" aria-describedby="regPresentation-error">
+              <option value="">Select a presentation category</option>
+              <option value="Oral Presentation">Oral Presentation</option>
+              <option value="Poster Presentation">Poster Presentation</option>
+              <option value="Only Attending">Only Attending</option>
+            </select>
+            <div class="error-msg" id="regPresentation-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="regTheme">Theme <span class="field-hint">(not needed if only attending)</span></label>
+            <select id="regTheme" name="regTheme" aria-describedby="regTheme-error">
+              <option value="">Select a theme</option>
+              <option value="Functional Materials, Nanoscience &amp; Fundamental Physics">Functional Materials, Nanoscience &amp; Fundamental Physics</option>
+              <option value="Sustainable Chemistry and Molecular Design">Sustainable Chemistry and Molecular Design</option>
+              <option value="Biological Interfaces, Biotechnology and Bioeconomy">Biological Interfaces, Biotechnology and Bioeconomy</option>
+              <option value="Mathematical Sciences, Intelligent Modeling and Computational Sciences">Mathematical Sciences, Intelligent Modeling and Computational Sciences</option>
+            </select>
+            <div class="error-msg" id="regTheme-error" role="alert"></div>
+          </div>
+        </div>
         <button type="submit" class="btn btn-solid" id="regSubmitBtn" style="justify-self:start">Register</button>
         <div class="success-box" id="regSuccess" role="status"></div>
         <div class="error-box" id="regError" role="alert"></div>
@@ -358,7 +383,7 @@
   <div class="container photo-banner-inner reveal">
     <span class="section-label">Call for Papers</span>
     <h2>Submit Your Research Work</h2>
-    <p>Researchers, faculty, scientists, research scholars and students are invited to contribute original work across all five conference themes. Submissions are managed through Microsoft CMT. Selected submissions will be published as a Book Chapter / Proceedings / Full Paper in SCOPUS-indexed journals, subject to peer review.</p>
+    <p>Researchers, faculty, scientists, research scholars and students are invited to contribute original work across all four conference themes. Submissions are managed through Microsoft CMT. Selected submissions will be published as a Book Chapter / Proceedings / Full Paper in SCOPUS-indexed journals, subject to peer review.</p>
     <a class="btn btn-primary" href="#submission-guidelines">Submission Guidelines</a>
   </div>
 </section>
@@ -377,13 +402,12 @@
     <div class="cards">
       <div class="card reveal">
         <h3>Who Can Submit</h3>
-        <p>Researchers, faculty, scientists, research scholars and students are invited to submit original work in any of the five <a href="#themes">scientific themes</a>:</p>
+        <p>Researchers, faculty, scientists, research scholars and students are invited to submit original work in any of the four <a href="#themes">scientific themes</a>:</p>
         <ul class="guideline-list">
           <li>Functional Materials, Nanoscience &amp; Fundamental Physics</li>
-          <li>Sustainable Chemistry &amp; Molecular Design</li>
-          <li>Biological Interfaces, Biotechnology &amp; Bioeconomy</li>
-          <li>Mathematical Sciences &amp; Intelligent Modeling</li>
-          <li>Convergence Science &amp; Emerging Computational Frontiers</li>
+          <li>Sustainable Chemistry and Molecular Design</li>
+          <li>Biological Interfaces, Biotechnology and Bioeconomy</li>
+          <li>Mathematical Sciences, Intelligent Modeling and Computational Sciences</li>
         </ul>
       </div>
       <div class="card reveal">
@@ -712,9 +736,21 @@
           <span>Charotar University of Science and Technology (CHARUSAT)</span>
         </div>
       </div>
-      <div class="partner-tile partner-coming-soon">
-        <strong>Coming Soon</strong>
-        <span>Institutional partners and collaborators will be announced here once confirmed.</span>
+    </div>
+    <!-- Sponsors. TODO: sponsor website links not provided — add an <a> around each logo once confirmed. -->
+    <h3 class="sponsor-heading reveal">Supported by</h3>
+    <div class="sponsor-grid reveal">
+      <div class="sponsor-card">
+        <div class="sponsor-logos"><img src="assets/images/sponsors/anrf.webp" alt="Anusandhan National Research Foundation (ANRF) logo" width="311" height="162" loading="lazy" decoding="async"></div>
+        <span>Anusandhan National Research Foundation (ANRF)</span>
+      </div>
+      <div class="sponsor-card">
+        <div class="sponsor-logos"><img src="assets/images/sponsors/gujcost-1.webp" alt="Gujarat Council on Science and Technology (GUJCOST) logo" width="336" height="320" loading="lazy" decoding="async"></div>
+        <span>Gujarat Council on Science and Technology (GUJCOST)</span>
+      </div>
+      <div class="sponsor-card">
+        <div class="sponsor-logos"><img src="assets/images/sponsors/dst-gujarat.webp" alt="Department of Science and Technology, Government of Gujarat logo" width="245" height="206" loading="lazy" decoding="async"></div>
+        <span>Department of Science and Technology, Government of Gujarat</span>
       </div>
     </div>
   </div>
@@ -730,7 +766,7 @@
     </div>
     <div class="faq-item">
       <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1">Who can submit?</button></h3>
-      <div class="faq-a" id="faq-a-1"><div><p>Researchers, faculty, scientists, research scholars and students working in any of the five scientific themes are welcome to submit original work.</p></div></div>
+      <div class="faq-a" id="faq-a-1"><div><p>Researchers, faculty, scientists, research scholars and students working in any of the four scientific themes are welcome to submit original work.</p></div></div>
     </div>
     <div class="faq-item">
       <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2">What is the recommended abstract length?</button></h3>
@@ -868,6 +904,6 @@
 
 <script src="js/config.js?v=5"></script>
 <script src="js/api.js?v=7"></script>
-<script src="js/script.js?v=17"></script>
+<script src="js/script.js?v=18"></script>
 </body>
 </html>

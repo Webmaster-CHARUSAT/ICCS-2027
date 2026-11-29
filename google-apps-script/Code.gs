@@ -43,7 +43,7 @@ var SHEET = { REG: 'Registrations', ABS: 'Abstracts', MSG: 'ContactMessages' };
 // instead of silently dropping data. Extra columns are fine; order does not matter.
 var REQUIRED_HEADERS = {
   Registrations: ['registration_id', 'name', 'email', 'phone', 'institution', 'category',
-    'payment_status', 'registration_status', 'created_at', 'updated_at'],
+    'presentation_category', 'theme', 'payment_status', 'registration_status', 'created_at', 'updated_at'],
   Abstracts: ['abstract_id', 'registration_id', 'title', 'authors', 'corresponding_author', 'email',
     'affiliation', 'keywords', 'presentation_category', 'abstract_text', 'word_count',
     'submission_status', 'reviewer', 'review_comments', 'created_at', 'updated_at'],
@@ -51,6 +51,14 @@ var REQUIRED_HEADERS = {
 };
 
 var REG_CATEGORIES = ['Faculty / Scientist', 'Research Scholar', 'Student', 'Industry Participant', 'International Participant'];
+// Registration form dropdowns. Must match the <option> values in index.html (#regPresentation, #regTheme).
+var PRESENTATION_CATEGORIES = ['Oral Presentation', 'Poster Presentation', 'Only Attending'];
+var THEMES = [
+  'Functional Materials, Nanoscience & Fundamental Physics',
+  'Sustainable Chemistry and Molecular Design',
+  'Biological Interfaces, Biotechnology and Bioeconomy',
+  'Mathematical Sciences, Intelligent Modeling and Computational Sciences'
+];
 var ABSTRACT_CATEGORIES = ['Oral Presentation', 'Poster Presentation', 'Invited Presentation'];
 var ABSTRACT_ELIGIBLE_STATUSES = ['Submitted', 'Confirmed']; // registration_status values that may submit
 var DECIDED_STATUSES = ['Accepted', 'Rejected', 'Revision Required']; // reviewer comments shown after these
@@ -150,6 +158,10 @@ function register_(b) {
   }
   var category = oneOf_(b.category, REG_CATEGORIES, 'category', 'Please select a valid registration category.');
   var affiliation = text_(b.affiliation, 'affiliation', 2, 200, 'Please enter your affiliation.');
+  var presentationCategory = oneOf_(b.presentationCategory, PRESENTATION_CATEGORIES, 'presentationCategory', 'Please select a presentation category.');
+  // Theme is required for Oral/Poster; optional for "Only Attending" (validated if given).
+  var theme = (presentationCategory === 'Only Attending' && !String(b.theme || '').trim())
+    ? '' : oneOf_(b.theme, THEMES, 'theme', 'Please select a valid theme.');
   var phone = normalizePhone_(phoneRaw);
   rateLimit_('register', email);
 
@@ -173,6 +185,8 @@ function register_(b) {
       institution: affiliation,
       designation: '',
       category: category,
+      presentation_category: presentationCategory,
+      theme: theme,
       country: '',
       presentation_type: '',
       payment_status: 'Not Required',
@@ -188,7 +202,8 @@ function register_(b) {
     'Registration Confirmed', 'Thank you for registering for ICCS-CIRCLE 2027. Your conference registration is complete. ' +
       'To finish taking part, please complete the steps below.',
     [['Registration ID', record.registration_id], ['Name', record.name], ['Email', record.email],
-      ['Institution', record.institution], ['Category', record.category], ['Registration Status', record.registration_status]],
+      ['Institution', record.institution], ['Category', record.category],
+      ['Presentation Category', record.presentation_category], ['Theme', record.theme || '—'], ['Registration Status', record.registration_status]],
     'Please keep this Registration ID for your records — quote it in all correspondence with the organizers.',
     '', '',
     [{ title: 'Submit your abstract on Microsoft CMT (by 10 January 2027)',
