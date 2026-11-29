@@ -6,6 +6,6 @@
 // cmtUrl: the Microsoft CMT submission site. After registering, authors are sent there to submit
 // their abstract. The same URL is linked in index.html (Where & How to Submit, FAQ) — change both.
 window.ICCS_CONFIG = {
-  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbz9LtHbwLHbcBTjyzun_gIWbWZXA4DzDyHeaOtpjKG7HsOyNuD9sRi3BMPY1HwaS9ptdg/exec',
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbxVjjZd8axZfipT03ZQSsil5V8l4nbvB97ueUIKieRc7829GTpDtHKcHFABfF4uhd6WoQ/exec',
   cmtUrl: 'https://cmt3.research.microsoft.com/ICCS2027'
 };
