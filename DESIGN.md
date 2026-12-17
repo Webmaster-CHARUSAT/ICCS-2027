@@ -264,7 +264,7 @@ Section order in `index.html` and the background each uses (`alt` = off-white pa
 | 7 | Registration | `registration` | Alt | Fee table, registration form, then "How to pay" (`how-to-pay`): a registered-email gate that reveals the payment options. After registering, the visitor is offered both gates (see Forms) |
 | 8 | Call for Papers banner | — | Photo | Submission invitation |
 | 9 | Call for Papers — Author & Submission Guidelines | `papers` (heading `submission-guidelines`, card `how-to-submit`) | White | Themes, what to submit, key dates, Microsoft CMT steps + link placeholder, and the verbatim CMT acknowledgment paragraph (submission is separate from registration) |
-| 10 | Important Dates | `dates` | White | Early bird, deadline, notification, conference |
+| 10 | Important Dates | `dates` | White | Early bird, deadline, conference |
 | 11 | Steering Committee | `committee` | Alt | Role cards |
 | 12 | Venue | `venue` | White | Building photo, address, Accommodation / Contact Details / Places to Visit links, Google Maps embed + Get Directions / Open in Google Maps |
 | 13 | Accommodation | `accommodation` | Alt | Hotel cards (`.hotel-card`: name, town, `<dl class="hotel-details">` of address / phone / WhatsApp / email links) — header nav tab + footer link |
