@@ -480,8 +480,8 @@ repository — keep the originals; re-export if the logo changes):
 
 | Variant | Files | Use on |
 |---|---|---|
-| Light | `assets/images/iccs-circle-logo-light-{96,192,320,640}.png` | Light backgrounds (black lettering) |
-| Dark | `assets/images/iccs-circle-logo-dark-{96,192,320,640}.png` | Dark backgrounds (white lettering) |
+| Light | `assets/images/iccs-circle-logo-light-{96,192,320,640}.png` | Full-colour circular logo (same artwork as dark; works on both backgrounds) |
+| Dark | `assets/images/iccs-circle-logo-dark-{96,192,320,640}.png` | Same artwork as light (kept so existing markup works) |
 
 - Pair 96/192 (`srcset` 1×/2×) up to ~96px, and 320/640 above that. Links carry a `?v=N`
   cache-busting suffix — bump it when a file changes.

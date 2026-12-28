@@ -376,7 +376,8 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:var(--s-8) 0
 .organizer-card .organizer-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
 /* Sponsors: logos sit on a white panel because none of the supplied files is transparent. */
 .sponsor-heading{text-align:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-500);margin:var(--s-7) 0 var(--s-5)}
-.sponsor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-5);max-width:900px;margin:0 auto}
+.sponsor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-5);max-width:1000px;margin:0 auto}
+.sponsor-grid--single{max-width:300px}
 .sponsor-card{display:grid;gap:var(--s-3);align-content:start;text-align:center;border:1px solid var(--border);background:var(--surface);padding:var(--s-5);transition:border-color var(--t-fast)}
 .sponsor-card:hover{border-color:var(--ink-900)}
 .sponsor-logos{display:grid;place-items:center;background:#fff;padding:var(--s-4);height:140px}
